@@ -1,0 +1,47 @@
+/* Базові налаштування сторінки */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background-color: #ffeff5; /* Світло-рожевий фон */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Щоб не було смуг прокрутки через сердечка */
+    position: relative;
+}
+
+/* Контейнер для котиків */
+.cats-container {
+    z-index: 10; /* Гіфка завжди зверху над сердечками */
+    width: 320px; /* Ширина гіфки */
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(255, 105, 180, 0.3); /* Рожева тінь */
+}
+
+/* Стилі для сердечок, які створює JavaScript */
+.heart {
+    position: absolute;
+    color: #ff4d6d; /* Колір сердечок */
+    user-select: none;
+    pointer-events: none;
+    z-index: 1;
+    animation: appearAndFloat ease-in-out forwards;
+}
+
+/* Анімація сердечок: поява, рух вгору та зникнення */
+@keyframes appearAndFloat {
+    0% {
+        transform: translateY(0) scale(0);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.8;
+        transform: translateY(-10px) scale(1.2);
+    }
+    100% {
+        transform: translateY(-120px) scale(1);
+        opacity: 0;
+    }
+}
